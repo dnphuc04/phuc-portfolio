@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfolio của Phuc Dong Ngoc - IT student tại Hanoi University of Mining and Geology, tập trung vào Spring Boot APIs, NLP chatbot và AI-assisted products."
+    />
+    <title>Phuc Dong | Portfolio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="cursor-glow" aria-hidden="true"></div>
+
+    <header class="site-header" data-header>
+      <a class="brand" href="#home" aria-label="Về đầu trang">
+        <span class="brand-mark">P</span>
+        <span>Phuc Dong</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Điều hướng chính">
+        <a href="#projects">Dự án</a>
+        <a href="#skills">Kỹ năng</a>
+        <a href="#achievements">Thành tích</a>
+        <a href="#contact">Liên hệ</a>
+      </nav>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Đổi giao diện sáng tối">
+        <span class="theme-toggle-track">
+          <span class="theme-toggle-thumb"></span>
+        </span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero section-band" id="home">
+        <div class="hero-copy" data-reveal>
+          <p class="eyebrow">Software developer - AI product builder</p>
+          <h1>Phuc Dong</h1>
+          <p class="hero-lead">
+            Sinh viên Công nghệ thông tin tại Hanoi University of Mining and
+            Geology, tập trung xây dựng RESTful APIs với Spring Boot, hệ thống
+            NLP tiếng Việt và prototype AI có thể demo nhanh.
+          </p>
+          <div class="hero-actions" aria-label="Hành động chính">
+            <a class="button primary" href="#projects">Xem dự án</a>
+            <a class="button secondary" href="mailto:dnphuc04@gmail.com">Liên hệ ngay</a>
+          </div>
+          <div class="hero-meta" aria-label="Thông tin nhanh">
+            <span>Hanoi, Vietnam</span>
+            <span>TOEIC 770/990</span>
+            <span>Codex Hackathon 3rd Place</span>
+          </div>
+        </div>
+
+        <div class="hero-media" data-reveal>
+          <img
+            src="assets/hero-visual.png"
+            alt="Không gian làm việc sáng tạo với laptop, các khối giao diện và ánh sáng hiện đại"
+          />
+        </div>
+      </section>
+
+      <section class="metrics section-wrap" aria-label="Chỉ số nổi bật">
+        <article data-reveal>
+          <strong>3rd</strong>
+          <span>Market Scale Track - Codex Hackathon Hanoi 2026</span>
+        </article>
+        <article data-reveal>
+          <strong>770</strong>
+          <span>TOEIC Listening & Reading - May 2026</span>
+        </article>
+        <article data-reveal>
+          <strong>3.21</strong>
+          <span>CPA tại HUMG - Information Technology</span>
+        </article>
+      </section>
+
+      <section class="section-wrap split-intro" id="projects">
+        <div data-reveal>
+          <p class="eyebrow">Projects</p>
+          <h2>Dự án</h2>
+        </div>
+      </section>
+
+      <section class="project-lab section-wrap">
+        <div class="filter-bar" aria-label="Lọc dự án" data-reveal>
+          <button class="filter-button is-active" type="button" data-filter="all">Tất cả</button>
+          <button class="filter-button" type="button" data-filter="api">Backend/API</button>
+          <button class="filter-button" type="button" data-filter="ai">AI/NLP</button>
+          <button class="filter-button" type="button" data-filter="product">AI Product</button>
+        </div>
+
+        <div class="projects-grid" data-project-grid>
+          <article class="project-card" data-category="api" data-reveal>
+            <div class="project-visual visual-shop" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <div class="project-content">
+              <p class="project-type">Backend/API - Apr 2026 - May 2026</p>
+              <h3>RESTful API Authentication System</h3>
+              <p>
+                Xây dựng hệ thống authentication và authorization stateless cho
+                RESTful APIs bằng Spring Security, JWT và SQL Server.
+              </p>
+              <p>
+                Triển khai Bcrypt password hashing với random salts, custom
+                JwtFilter để validate Bearer Tokens, extract signatures và
+                authorize request. Test các endpoint /login, /users bằng Postman
+                và xử lý HTTP 401, 403, 404, 415.
+              </p>
+              <div class="tags">
+                <span>Spring Boot</span>
+                <span>JWT</span>
+                <span>SQL Server</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="ai" data-reveal>
+            <div class="project-visual visual-data" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <div class="project-content">
+              <p class="project-type">AI/NLP - Nov 2025 - Dec 2025</p>
+              <h3>HUMG Training Regulations Chatbot</h3>
+              <p>
+                Thiết kế dataset intent-based cho câu hỏi về quy chế đào tạo,
+                xây pipeline tiền xử lý tiếng Việt với Pyvi và ViTokenizer.
+              </p>
+              <p>
+                Huấn luyện Naive Bayes kết hợp N-gram Bigram để phân loại intent,
+                thêm confidence threshold để giảm false positive cho câu hỏi OOD
+                và deploy ứng dụng trên Streamlit Cloud với Joblib.
+              </p>
+              <div class="tags">
+                <span>Scikit-learn</span>
+                <span>Pyvi</span>
+                <span>Streamlit</span>
+              </div>
+              <div class="project-links">
+                <a href="https://chatbotfaq-dnphuc04.streamlit.app" target="_blank" rel="noreferrer">
+                  Live demo
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="product" data-reveal>
+            <div class="project-visual visual-mobile" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <div class="project-content">
+              <p class="project-type">AI Product - Jun 2026</p>
+              <h3>GuideLens AI</h3>
+              <p>
+                Tạo prototype hackathon phân tích ảnh chụp giao diện và sinh
+                hướng dẫn từng bước bằng AI để hỗ trợ người dùng thao tác.
+              </p>
+              <p>
+                Định hình ý tưởng sản phẩm, user flow, demo scenario và prompt
+                requirements; dùng AI-assisted development để build full-stack
+                demo với Next.js, FastAPI, OpenAI Vision, Pillow và Docker.
+              </p>
+              <div class="tags">
+                <span>Next.js</span>
+                <span>FastAPI</span>
+                <span>Docker</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="skills section-band" id="skills">
+        <div class="section-wrap skills-layout">
+          <div class="skills-copy" data-reveal>
+            <p class="eyebrow">Technical skills</p>
+            <h2>Kỹ năng</h2>
+          </div>
+
+          <div class="skill-stack" aria-label="Danh sách kỹ năng">
+            <article data-reveal>
+              <span>01</span>
+              <h3>Languages & Databases</h3>
+              <p>Java, Python, SQL Server, JavaScript, HTML/CSS.</p>
+            </article>
+            <article data-reveal>
+              <span>02</span>
+              <h3>Backend & Security</h3>
+              <p>Spring Boot, Spring Security, JWT, Bcrypt, RESTful API design.</p>
+            </article>
+            <article data-reveal>
+              <span>03</span>
+              <h3>AI/NLP & Tools</h3>
+              <p>Scikit-learn, Naive Bayes, Pyvi, Streamlit, Joblib, Git, Docker.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-wrap process" id="achievements">
+        <div class="split-intro">
+          <div data-reveal>
+            <p class="eyebrow">Education & achievements</p>
+            <h2>Học vấn và thành tích</h2>
+          </div>
+        </div>
+
+        <div class="timeline" aria-label="Các mốc học vấn và thành tích">
+          <article data-reveal>
+            <span>2022 - 2027</span>
+            <h3>Hanoi University of Mining and Geology</h3>
+            <p>Engineer Degree in Information Technology - CPA 3.21/4.0.</p>
+          </article>
+          <article data-reveal>
+            <span>Jun 2026</span>
+            <h3>Codex Hackathon Hanoi</h3>
+            <p>3rd Place trong Market Scale Track với prototype GuideLens AI.</p>
+          </article>
+          <article data-reveal>
+            <span>2026</span>
+            <h3>Certifications</h3>
+            <p>TOEIC Listening & Reading 770/990 và Google AI Professional Certificate.</p>
+          </article>
+          <article data-reveal>
+            <span>2022 - Present</span>
+            <h3>Freelance IT Support</h3>
+            <p>Data recovery, system restore bằng WinPE tools, troubleshoot và xử lý sự cố.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="contact section-band" id="contact">
+        <div class="section-wrap contact-layout">
+          <div data-reveal>
+            <p class="eyebrow">Contact</p>
+            <h2>Kết nối với Phuc</h2>
+          </div>
+          <div class="contact-panel" data-reveal>
+            <a class="button primary" href="mailto:dnphuc04@gmail.com">dnphuc04@gmail.com</a>
+            <a class="button secondary" href="https://github.com/dnphuc04" target="_blank" rel="noreferrer">
+              github.com/dnphuc04
+            </a>
+            <a class="button secondary" href="https://linkedin.com/in/phuc-dong" target="_blank" rel="noreferrer">
+              linkedin.com/in/phuc-dong
+            </a>
+            <button class="button secondary" type="button" data-copy-email>Copy email</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>&copy; <span data-year></span> Phuc Dong Ngoc</span>
+      <a href="#home">Lên đầu trang</a>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+# System files
+.DS_Store
+Thumbs.db
+
+# Editor folders
+.vscode/
+.idea/
+
+# Local tooling and generated cache
+.codegraph/
+node_modules/
+
+# Logs and temporary files
+*.log
+tmp/
+temp/
+screenshots/
