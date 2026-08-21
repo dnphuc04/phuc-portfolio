@@ -8,7 +8,7 @@ Live site: [phuc-portfolio-teal.vercel.app](https://phuc-portfolio-teal.vercel.a
 
 Trang portfolio này được tạo để giới thiệu hồ sơ, kỹ năng kỹ thuật, dự án nổi bật và thông tin liên hệ của Phuc. Nội dung được bám sát CV, tập trung vào:
 
-- RESTful API với Spring Boot, JWT và SQL Server
+- Authentication and User Management System với Java, Spring Boot, Spring Security, JWT, SQL Server, Bootstrap và Docker
 - NLP chatbot tiếng Việt với Scikit-learn, Pyvi và Streamlit
 - AI-assisted product prototype với Next.js, FastAPI, OpenAI Vision và Docker
 

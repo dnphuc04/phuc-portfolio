@@ -100,22 +100,31 @@
               <span></span>
             </div>
             <div class="project-content">
-              <p class="project-type">Backend/API - Apr 2026 - May 2026</p>
-              <h3>RESTful API Authentication System</h3>
+              <p class="project-type">Backend/API - Apr 2026 - Jul 2026</p>
+              <h3>Authentication and User Management System</h3>
               <p>
-                Xây dựng hệ thống authentication và authorization stateless cho
-                RESTful APIs bằng Spring Security, JWT và SQL Server.
+                Xây dựng nền tảng authentication tái sử dụng cho web applications,
+                hỗ trợ user registration, login, logout và role-based access cho
+                users và administrators.
               </p>
               <p>
-                Triển khai Bcrypt password hashing với random salts, custom
-                JwtFilter để validate Bearer Tokens, extract signatures và
-                authorize request. Test các endpoint /login, /users bằng Postman
-                và xử lý HTTP 401, 403, 404, 415.
+                Tạo admin dashboard để xem tài khoản, khóa hoặc mở khóa users mà
+                không cần chỉnh database trực tiếp; bảo vệ passwords bằng BCrypt
+                và secure REST endpoints bằng Spring Security filter validate
+                Bearer tokens.
+              </p>
+              <p>
+                Tách Bootstrap frontend khỏi Spring Boot REST API và dùng Docker
+                Compose cho local setup, với database credentials và JWT keys
+                truyền qua environment variables.
               </p>
               <div class="tags">
+                <span>Java</span>
                 <span>Spring Boot</span>
-                <span>JWT</span>
+                <span>Spring Security</span>
                 <span>SQL Server</span>
+                <span>Bootstrap</span>
+                <span>Docker</span>
               </div>
             </div>
           </article>
@@ -191,17 +200,22 @@
             <article data-reveal>
               <span>01</span>
               <h3>Languages & Databases</h3>
-              <p>Java, Python, SQL Server, JavaScript, HTML/CSS.</p>
+              <p>Java, Python, JavaScript, SQL Server.</p>
             </article>
             <article data-reveal>
               <span>02</span>
               <h3>Backend & Security</h3>
-              <p>Spring Boot, Spring Security, JWT, Bcrypt, RESTful API design.</p>
+              <p>Spring Boot, Spring Security, JWT, BCrypt, RESTful API design, role-based access control.</p>
             </article>
             <article data-reveal>
               <span>03</span>
+              <h3>Frontend</h3>
+              <p>HTML, CSS, Bootstrap, responsive UI, admin dashboard interfaces.</p>
+            </article>
+            <article data-reveal>
+              <span>04</span>
               <h3>AI/NLP & Tools</h3>
-              <p>Scikit-learn, Naive Bayes, Pyvi, Streamlit, Joblib, Git, Docker.</p>
+              <p>Scikit-learn, Naive Bayes, Pyvi, Streamlit, Joblib, Git, Docker, Docker Compose, environment variables.</p>
             </article>
           </div>
         </div>
