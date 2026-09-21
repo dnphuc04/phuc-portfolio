@@ -11,6 +11,7 @@ Trang portfolio này được tạo để giới thiệu hồ sơ, kỹ năng k�
 - Authentication and User Management System với Java, Spring Boot, Spring Security, JWT, SQL Server, Bootstrap và Docker
 - NLP chatbot tiếng Việt với Scikit-learn, Pyvi và Streamlit
 - AI-assisted product prototype với Next.js, FastAPI, OpenAI Vision và Docker
+- Kinh nghiệm IT Support thực tế với Windows, WinPE, phần cứng, mạng cơ bản và hỗ trợ người dùng từ xa
 
 ## Công nghệ
 
