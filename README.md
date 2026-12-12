@@ -8,7 +8,7 @@ Live site: [phuc-portfolio-teal.vercel.app](https://phuc-portfolio-teal.vercel.a
 
 Trang portfolio này được tạo để giới thiệu hồ sơ, kỹ năng kỹ thuật, dự án nổi bật và thông tin liên hệ của Phuc. Nội dung được bám sát CV, tập trung vào:
 
-- Authentication and User Management System với Java, Spring Boot, Spring Security, JWT, SQL Server, Bootstrap và Docker
+- [HUMG Study Guide](https://github.com/dnphuc04/humg-study-guide), đồ án tốt nghiệp hỗ trợ theo dõi kết quả học tập, tính CPA mục tiêu, nhập bảng điểm Excel và lập thời khóa biểu với Java, Spring Boot và MySQL
 - NLP chatbot tiếng Việt với Scikit-learn, Pyvi và Streamlit
 - AI-assisted product prototype với Next.js, FastAPI, OpenAI Vision và Docker
 - Kinh nghiệm IT Support thực tế với Windows, WinPE, phần cứng, mạng cơ bản và hỗ trợ người dùng từ xa

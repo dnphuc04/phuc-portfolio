@@ -5,149 +5,133 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Portfolio của Phuc Dong Ngoc - IT student tại Hanoi University of Mining and Geology, tập trung vào Spring Boot APIs, NLP chatbot và AI-assisted products."
+      content="Portfolio của Phuc Dong Ngoc - IT student tại Hanoi University of Mining and Geology, tập trung vào Spring Boot APIs, NLP chatbot và AI-assisted products." data-en-content="Portfolio of Phuc Dong Ngoc, an IT student at HUMG who builds Spring Boot APIs, NLP chatbots and AI applications."
     />
     <title>Phuc Dong | Portfolio</title>
+    <meta name="theme-color" content="#eeefeb" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="cursor-glow" aria-hidden="true"></div>
+    <a class="skip-link" href="#main-content" data-en="Skip to main content">Đến nội dung chính</a>
 
-    <header class="site-header" data-header>
-      <a class="brand" href="#home" aria-label="Về đầu trang">
-        <span class="brand-mark">P</span>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="Về đầu trang" data-en-aria-label="Back to home">
+        <span class="brand-mark" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </span>
         <span>Phuc Dong</span>
       </a>
 
-      <nav class="site-nav" aria-label="Điều hướng chính">
-        <a href="#projects">Dự án</a>
-        <a href="#skills">Kỹ năng</a>
-        <a href="#achievements">Thành tích</a>
-        <a href="#contact">Liên hệ</a>
+      <nav class="site-nav" aria-label="Điều hướng chính" data-en-aria-label="Main navigation">
+        <a href="#projects" data-en="Projects">Dự án</a>
+        <a href="#skills" data-en="Skills">Kỹ năng</a>
+        <a href="#achievements" data-en="Achievements">Thành tích</a>
+        <a href="#contact" data-en="Contact">Liên hệ</a>
       </nav>
 
-      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Đổi giao diện sáng tối">
-        <span class="theme-toggle-track">
-          <span class="theme-toggle-thumb"></span>
-        </span>
-      </button>
+      <div class="header-controls">
+        <button class="language-toggle" type="button" data-language-toggle
+          aria-label="Chuyển sang tiếng Anh" data-en-aria-label="Switch to Vietnamese">
+          <span class="language-icon" aria-hidden="true"></span>
+          <span data-language-label aria-hidden="true">VI</span>
+        </button>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Giao diện tối" data-en-aria-label="Dark mode" aria-pressed="false">
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
     </header>
 
-    <main>
-      <section class="hero section-band" id="home">
-        <div class="hero-copy" data-reveal>
-          <p class="eyebrow">Software developer - IT support - AI product builder</p>
-          <h1>Phuc Dong</h1>
-          <p class="hero-lead">
-            Sinh viên Công nghệ thông tin tại Hanoi University of Mining and
-            Geology, có kinh nghiệm xây dựng RESTful APIs với Spring Boot,
-            phát triển sản phẩm AI và hỗ trợ xử lý sự cố Windows, phần cứng,
-            mạng cơ bản cho người dùng.
+    <main id="main-content">
+      <section class="hero section-wrap" id="home" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="hero-role"><span aria-hidden="true"></span> <span data-en="Software development &amp; IT support">Phát triển phần mềm &amp; hỗ trợ IT</span></p>
+          <h1 id="hero-title">Phuc<br /> Dong<span aria-hidden="true">.</span></h1>
+          <p class="hero-lead" data-en="I study Information Technology at HUMG. I build Spring Boot APIs and AI applications, and help users troubleshoot computer issues.">
+            Sinh viên Công nghệ thông tin tại HUMG. Mình xây dựng API với Spring Boot, phát triển ứng dụng AI và hỗ trợ người dùng xử lý sự cố máy tính.
           </p>
-          <div class="hero-actions" aria-label="Hành động chính">
-            <a class="button primary" href="#projects">Xem dự án</a>
-            <a class="button secondary" href="mailto:dnphuc04@gmail.com">Liên hệ ngay</a>
-          </div>
-          <div class="hero-meta" aria-label="Thông tin nhanh">
-            <span>Hanoi, Vietnam</span>
-            <span>TOEIC 770/990</span>
-            <span>Codex Hackathon 3rd Prize</span>
+          <div class="hero-actions">
+            <a class="button primary" href="#projects"><span data-en="View projects">Xem dự án</span> <span aria-hidden="true">↓</span></a>
+            <a class="button secondary" href="#contact" data-en="Contact">Liên hệ</a>
           </div>
         </div>
 
-        <div class="hero-media" data-reveal>
+        <figure class="collection">
           <img
-            src="assets/hero-visual.png"
-            alt="Không gian làm việc sáng tạo với laptop, các khối giao diện và ánh sáng hiện đại"
+            src="assets/puzzle-collection.webp"
+            alt="Bộ sưu tập Rubik đủ hình dạng, với các khối tam giác và khối cầu phía trước, manga và mô hình nhân vật phía sau." data-en-alt="A collection of twisty puzzles with pyramids and a sphere in front, and manga and character figures behind."
+            width="1600"
+            height="1197"
+            fetchpriority="high"
           />
-        </div>
+          <figcaption>
+            <span class="collection-title" data-en="My collection">Góc sưu tầm của mình</span>
+            <span data-en="Twisty puzzles, manga and collectibles">Rubik biến thể, manga và đồ lưu niệm</span>
+          </figcaption>
+        </figure>
       </section>
 
-      <section class="metrics section-wrap" aria-label="Chỉ số nổi bật">
-        <article data-reveal>
-          <strong>3rd</strong>
-          <span>Market Scale Track - Codex Hackathon Hanoi 2026</span>
-        </article>
-        <article data-reveal>
-          <strong>770</strong>
-          <span>TOEIC Listening & Reading - May 2026</span>
-        </article>
-        <article data-reveal>
-          <strong>3.22</strong>
-          <span>CPA tại HUMG - Information Technology</span>
-        </article>
-      </section>
+      <dl class="profile-strip section-wrap" aria-label="Thông tin nhanh" data-en-aria-label="At a glance">
+        <div><dt data-en="Location">Địa điểm</dt><dd data-en="Hanoi, Vietnam">Hà Nội, Việt Nam</dd></div>
+        <div><dt>TOEIC Listening &amp; Reading · 05/2026</dt><dd>770<span>/990</span></dd></div>
+        <div><dt data-en="GPA at HUMG">CPA tại HUMG</dt><dd>3.22<span>/4.0</span></dd></div>
+      </dl>
 
-      <section class="section-wrap split-intro" id="projects">
-        <div data-reveal>
-          <p class="eyebrow">Projects</p>
-          <h2>Dự án</h2>
-        </div>
-      </section>
-
-      <section class="project-lab section-wrap">
-        <div class="filter-bar" aria-label="Lọc dự án" data-reveal>
-          <button class="filter-button is-active" type="button" data-filter="all">Tất cả</button>
-          <button class="filter-button" type="button" data-filter="api">Backend/API</button>
-          <button class="filter-button" type="button" data-filter="ai">AI/NLP</button>
-          <button class="filter-button" type="button" data-filter="product">AI Product</button>
+      <section class="project-lab section-wrap" id="projects">
+        <div class="project-heading">
+          <h2 data-en="Projects">Dự án</h2>
+          <div class="filter-bar" role="group" aria-label="Lọc dự án" data-en-aria-label="Filter projects">
+            <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true" data-en="All">Tất cả</button>
+            <button class="filter-button" type="button" data-filter="api" aria-pressed="false">Backend/API</button>
+            <button class="filter-button" type="button" data-filter="ai" aria-pressed="false">AI/NLP</button>
+            <button class="filter-button" type="button" data-filter="product" aria-pressed="false">AI Product</button>
+          </div>
         </div>
 
-        <div class="projects-grid" data-project-grid>
-          <article class="project-card" data-category="api" data-reveal>
-            <div class="project-visual visual-shop" aria-hidden="true">
-              <span></span>
-              <span></span>
-              <span></span>
+        <div class="projects-grid">
+          <article class="project-card" data-category="api">
+            <div class="project-flow flow-api" aria-hidden="true">
+              <span data-en="Excel transcript">Bảng điểm Excel</span><b>›</b><span>Spring Boot</span><b>›</b><span data-en="Target GPA">CPA mục tiêu</span>
             </div>
             <div class="project-content">
-              <p class="project-type">Backend/API - Apr 2026 - Jul 2026</p>
-              <h3>Authentication and User Management System</h3>
-              <p>
-                Xây dựng nền tảng authentication tái sử dụng cho web applications,
-                hỗ trợ user registration, login, logout và role-based access cho
-                users và administrators.
+              <p class="project-type" data-en="Backend/API · Capstone project">Backend/API · Đồ án tốt nghiệp</p>
+              <h3>HUMG Study Guide</h3>
+              <p data-en="Built a web app that helps HUMG students track grades, calculate their cumulative GPA, and estimate the average they need to reach their target.">
+                Xây dựng ứng dụng web giúp sinh viên HUMG theo dõi kết quả học tập, tính CPA và ước tính điểm trung bình cần đạt để chạm CPA mục tiêu.
               </p>
-              <p>
-                Tạo admin dashboard để xem tài khoản, khóa hoặc mở khóa users mà
-                không cần chỉnh database trực tiếp; bảo vệ passwords bằng BCrypt
-                và secure REST endpoints bằng Spring Security filter validate
-                Bearer tokens.
+              <p data-en="Students can preview Excel transcripts, choose which courses to import, and track retakes and grade improvements. They can also create personal timetables and check for conflicts across A/B teaching periods.">
+                Sinh viên có thể xem trước bảng điểm Excel, chọn các môn cần lưu và theo dõi lịch sử học lại, học cải thiện. Ứng dụng cũng cho phép lập thời khóa biểu cá nhân và kiểm tra trùng lịch theo giai đoạn A/B.
               </p>
-              <p>
-                Tách Bootstrap frontend khỏi Spring Boot REST API và dùng Docker
-                Compose cho local setup, với database credentials và JWT keys
-                truyền qua environment variables.
+              <p class="project-impact" data-en="Helped 10+ students identify grade-improvement opportunities, set GPA goals, and plan schedules around internships or part-time work.">
+                Đã giúp hơn 10 sinh viên xác định các môn có thể cải thiện điểm, đặt mục tiêu CPA và sắp xếp lịch học phù hợp với lịch thực tập hoặc làm thêm.
               </p>
               <div class="tags">
                 <span>Java</span>
                 <span>Spring Boot</span>
-                <span>Spring Security</span>
-                <span>SQL Server</span>
+                <span>MySQL</span>
+                <span>Apache POI</span>
                 <span>Bootstrap</span>
-                <span>Docker</span>
+                <span>Docker Compose</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/dnphuc04/humg-study-guide" target="_blank" rel="noreferrer" data-en="GitHub (private repository)">
+                  GitHub (repo riêng tư)
+                </a>
               </div>
             </div>
           </article>
 
-          <article class="project-card" data-category="ai" data-reveal>
-            <div class="project-visual visual-data" aria-hidden="true">
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
+          <article class="project-card" data-category="ai">
+            <div class="project-flow flow-nlp" aria-hidden="true">
+              <span data-en="Question">Câu hỏi</span><b>›</b><span>Pyvi</span><b>›</b><span>Naive Bayes</span>
             </div>
             <div class="project-content">
-              <p class="project-type">AI/NLP - Nov 2025 - Dec 2025</p>
+              <p class="project-type" data-en="AI/NLP - Nov 2025 - Dec 2025">AI/NLP · 11–12/2025</p>
               <h3>HUMG Training Regulations Chatbot</h3>
-              <p>
-                Thiết kế dataset intent-based cho câu hỏi về quy chế đào tạo,
-                xây pipeline tiền xử lý tiếng Việt với Pyvi và ViTokenizer.
+              <p data-en="Designed an intent-based dataset for academic regulations and built a Vietnamese text preprocessing pipeline using Pyvi and ViTokenizer.">
+                Thiết kế dataset intent-based cho câu hỏi về quy chế đào tạo, xây pipeline tiền xử lý tiếng Việt với Pyvi và ViTokenizer.
               </p>
-              <p>
-                Huấn luyện Naive Bayes kết hợp N-gram Bigram để phân loại intent,
-                thêm confidence threshold để giảm false positive cho câu hỏi OOD
-                và deploy ứng dụng trên Streamlit Cloud với Joblib.
+              <p data-en="Trained a Naive Bayes intent classifier with bigrams, used a confidence threshold to reduce false positives on out-of-scope questions, and deployed it to Streamlit Cloud with Joblib.">
+                Huấn luyện Naive Bayes kết hợp N-gram Bigram để phân loại intent, thêm confidence threshold để giảm false positive cho câu hỏi OOD và deploy ứng dụng trên Streamlit Cloud với Joblib.
               </p>
               <div class="tags">
                 <span>Scikit-learn</span>
@@ -155,30 +139,25 @@
                 <span>Streamlit</span>
               </div>
               <div class="project-links">
-                <a href="https://chatbotfaq-dnphuc04.streamlit.app" target="_blank" rel="noreferrer">
-                  Live demo
+                <a href="https://chatbotfaq-dnphuc04.streamlit.app" target="_blank" rel="noreferrer" data-en="Live demo">
+                  Xem bản demo
                 </a>
               </div>
             </div>
           </article>
 
-          <article class="project-card" data-category="product" data-reveal>
-            <div class="project-visual visual-mobile" aria-hidden="true">
-              <span></span>
-              <span></span>
-              <span></span>
+          <article class="project-card" data-category="product" id="guidelens">
+            <div class="project-flow flow-product" aria-hidden="true">
+              <span data-en="Screenshot">Ảnh giao diện</span><b>›</b><span>OpenAI Vision</span><b>›</b><span data-en="Instructions">Hướng dẫn</span>
             </div>
             <div class="project-content">
-              <p class="project-type">AI Product - Jun 2026</p>
+              <p class="project-type" data-en="AI Product - Jun 2026">Sản phẩm AI · 06/2026</p>
               <h3>GuideLens AI</h3>
-              <p>
-                Tạo prototype hackathon phân tích ảnh chụp giao diện và sinh
-                hướng dẫn từng bước bằng AI để hỗ trợ người dùng thao tác.
+              <p data-en="Built a hackathon prototype that analyzes interface screenshots and generates step-by-step instructions with AI.">
+                Tạo prototype hackathon phân tích ảnh chụp giao diện và sinh hướng dẫn từng bước bằng AI để hỗ trợ người dùng thao tác.
               </p>
-              <p>
-                Định hình ý tưởng sản phẩm, user flow, demo scenario và prompt
-                requirements; dùng AI-assisted development để build full-stack
-                demo với Next.js, FastAPI, OpenAI Vision, Pillow và Docker.
+              <p data-en="Defined the product concept, user flow, demo scenario and prompt requirements, then built the full-stack demo with Next.js, FastAPI, OpenAI Vision, Pillow and Docker.">
+                Định hình ý tưởng sản phẩm, user flow, demo scenario và prompt requirements; dùng AI-assisted development để build full-stack demo với Next.js, FastAPI, OpenAI Vision, Pillow và Docker.
               </p>
               <div class="tags">
                 <span>Next.js</span>
@@ -190,97 +169,80 @@
         </div>
       </section>
 
-      <section class="skills section-band" id="skills">
+      <section class="skills" id="skills">
         <div class="section-wrap skills-layout">
-          <div class="skills-copy" data-reveal>
-            <p class="eyebrow">Technical skills</p>
-            <h2>Kỹ năng</h2>
-          </div>
+          <h2 data-en="Skills">Kỹ năng</h2>
 
-          <div class="skill-stack" aria-label="Danh sách kỹ năng">
-            <article data-reveal>
-              <span>01</span>
-              <h3>Languages & Databases</h3>
+          <div class="skill-stack" aria-label="Danh sách kỹ năng" data-en-aria-label="Skills list">
+            <article>
+              <h3 data-en="Languages &amp; Databases">Ngôn ngữ và cơ sở dữ liệu</h3>
               <p>Java, Python, JavaScript, SQL, SQL Server.</p>
             </article>
-            <article data-reveal>
-              <span>02</span>
-              <h3>Backend & Security</h3>
-              <p>Spring Boot, Spring Security, JWT, BCrypt, RESTful API design, role-based access control.</p>
+            <article>
+              <h3 data-en="Backend &amp; Security">Backend và bảo mật</h3>
+              <p data-en="Spring Boot, Spring Security, JWT, BCrypt, RESTful API design, role-based access control.">Spring Boot, Spring Security, JWT, BCrypt, thiết kế REST API và phân quyền theo vai trò.</p>
             </article>
-            <article data-reveal>
-              <span>03</span>
+            <article>
               <h3>Frontend</h3>
-              <p>HTML, CSS, JavaScript, Bootstrap, Next.js, responsive UI, admin dashboard interfaces.</p>
+              <p data-en="HTML, CSS, JavaScript, Bootstrap, Next.js, responsive UI, admin dashboard interfaces.">HTML, CSS, JavaScript, Bootstrap, Next.js, giao diện thích ứng và trang quản trị.</p>
             </article>
-            <article data-reveal>
-              <span>04</span>
+            <article>
               <h3>AI/NLP</h3>
               <p>Scikit-learn, Naive Bayes, Pyvi, Streamlit, Joblib, FastAPI, OpenAI Vision.</p>
             </article>
-            <article data-reveal>
-              <span>05</span>
-              <h3>Windows & Hardware</h3>
-              <p>Windows installation and recovery, driver/software configuration, WinPE, boot and partition troubleshooting, RAM/SSD upgrades, printers and peripherals.</p>
+            <article>
+              <h3 data-en="Windows &amp; Hardware">Windows và phần cứng</h3>
+              <p data-en="Windows installation and recovery, driver/software configuration, WinPE, boot and partition troubleshooting, RAM/SSD upgrades, printers and peripherals.">Cài đặt và khôi phục Windows, cấu hình driver và phần mềm, WinPE, xử lý lỗi khởi động và phân vùng, nâng cấp RAM/SSD, máy in và thiết bị ngoại vi.</p>
             </article>
-            <article data-reveal>
-              <span>06</span>
-              <h3>Networking & User Support</h3>
-              <p>Wi-Fi/LAN troubleshooting, router configuration, Ethernet cable termination, ipconfig, on-site and remote support via UltraViewer, user guidance and follow-up.</p>
+            <article>
+              <h3 data-en="Networking &amp; User Support">Mạng và hỗ trợ người dùng</h3>
+              <p data-en="Wi-Fi/LAN troubleshooting, router configuration, Ethernet cable termination, ipconfig, on-site and remote support via UltraViewer, user guidance and follow-up.">Xử lý lỗi Wi-Fi/LAN, cấu hình router, bấm cáp Ethernet, dùng ipconfig, hỗ trợ trực tiếp và từ xa qua UltraViewer, hướng dẫn và theo dõi sau hỗ trợ.</p>
             </article>
-            <article data-reveal>
-              <span>07</span>
-              <h3>Tools & Documentation</h3>
-              <p>Git, Docker, Docker Compose, Postman, environment variables, Draw.io (ERD), Dbdiagram.io and basic software documentation.</p>
+            <article>
+              <h3 data-en="Tools &amp; Documentation">Công cụ và tài liệu</h3>
+              <p data-en="Git, Docker, Docker Compose, Postman, environment variables, Draw.io (ERD), Dbdiagram.io and basic software documentation.">Git, Docker, Docker Compose, Postman, biến môi trường, Draw.io (ERD), Dbdiagram.io và tài liệu phần mềm cơ bản.</p>
             </article>
-            <article data-reveal>
-              <span>08</span>
-              <h3>Currently Learning</h3>
-              <p>Active Directory fundamentals, Microsoft 365 users, licenses, MFA and email/DNS concepts, IT ticketing workflows.</p>
+            <article>
+              <h3 data-en="Currently Learning">Đang tìm hiểu</h3>
+              <p data-en="Active Directory fundamentals, Microsoft 365 users, licenses, MFA and email/DNS concepts, IT ticketing workflows.">Kiến thức cơ bản về Active Directory, tài khoản và giấy phép Microsoft 365, MFA, email/DNS và quy trình xử lý yêu cầu hỗ trợ IT.</p>
             </article>
           </div>
         </div>
       </section>
 
-      <section class="section-wrap process" id="achievements">
-        <div class="split-intro">
-          <div data-reveal>
-            <p class="eyebrow">Education & achievements</p>
-            <h2>Học vấn và thành tích</h2>
-          </div>
-        </div>
+      <section class="section-wrap achievements" id="achievements">
+        <h2 data-en="Education and achievements">Học vấn và thành tích</h2>
 
-        <div class="timeline" aria-label="Các mốc học vấn và thành tích">
-          <article data-reveal>
+        <div class="timeline" aria-label="Các mốc học vấn và thành tích" data-en-aria-label="Education and achievements timeline">
+          <article>
             <span>2022 - 2027</span>
-            <h3>Hanoi University of Mining and Geology</h3>
-            <p>Engineer Degree in Information Technology - CPA 3.22/4.0.</p>
+            <h3 data-en="Hanoi University of Mining and Geology">Trường Đại học Mỏ – Địa chất Hà Nội</h3>
+            <p data-en="Engineer Degree in Information Technology - CPA 3.22/4.0.">Kỹ sư Công nghệ thông tin, CPA 3.22/4.0.</p>
           </article>
-          <article data-reveal>
-            <span>Jun 2026</span>
+          <article>
+            <span data-en="Jun 2026">06/2026</span>
             <h3>Codex Hackathon Hanoi</h3>
-            <p>Đạt 3rd Prize (trị giá 600$) trong Market Scale Track với prototype GuideLens AI.</p>
+            <p data-en="Won third prize ($600) in the Market Scale Track with the GuideLens AI prototype.">Đạt 3rd Prize (trị giá 600$) trong Market Scale Track với prototype GuideLens AI.</p>
           </article>
-          <article data-reveal>
+          <article>
             <span>2026</span>
-            <h3>Certifications & Awards</h3>
-            <p>TOEIC Listening & Reading 770/990, Google AI Professional Certificate và giải Khuyến khích English Olympiad HUMG 2024, 2026.</p>
+            <h3 data-en="Certifications &amp; Awards">Chứng chỉ và giải thưởng</h3>
+            <p data-en="TOEIC Listening &amp; Reading 770/990, Google AI Professional Certificate, and honorable mentions at the HUMG English Olympiad in 2024 and 2026.">TOEIC Listening & Reading 770/990, Google AI Professional Certificate và giải Khuyến khích English Olympiad HUMG 2024, 2026.</p>
           </article>
-          <article data-reveal>
-            <span>Hands-on experience</span>
-            <h3>Occasional IT Support</h3>
-            <p>Hỗ trợ trực tiếp và từ xa; cài đặt, khôi phục Windows; cứu dữ liệu bằng WinPE; xử lý boot, phân vùng, Wi-Fi/LAN, router, máy in và nâng cấp phần cứng.</p>
+          <article>
+            <span data-en="Hands-on experience">Kinh nghiệm thực tế</span>
+            <h3 data-en="Occasional IT Support">Hỗ trợ IT theo nhu cầu</h3>
+            <p data-en="Provided on-site and remote support, installed and restored Windows, recovered data with WinPE, troubleshot boot and partition issues, Wi-Fi/LAN, routers and printers, and upgraded hardware.">Hỗ trợ trực tiếp và từ xa; cài đặt, khôi phục Windows; cứu dữ liệu bằng WinPE; xử lý boot, phân vùng, Wi-Fi/LAN, router, máy in và nâng cấp phần cứng.</p>
           </article>
         </div>
       </section>
 
-      <section class="contact section-band" id="contact">
+      <section class="contact" id="contact">
         <div class="section-wrap contact-layout">
-          <div data-reveal>
-            <p class="eyebrow">Contact</p>
-            <h2>Kết nối với Phuc</h2>
+          <div>
+            <h2 data-en="Get in touch">Kết nối với Phuc</h2>
           </div>
-          <div class="contact-panel" data-reveal>
+          <div class="contact-panel">
             <a class="button primary" href="mailto:dnphuc04@gmail.com">dnphuc04@gmail.com</a>
             <a class="button secondary" href="https://github.com/dnphuc04" target="_blank" rel="noreferrer">
               github.com/dnphuc04
@@ -288,7 +250,8 @@
             <a class="button secondary" href="https://linkedin.com/in/phuc-dong" target="_blank" rel="noreferrer">
               linkedin.com/in/phuc-dong
             </a>
-            <button class="button secondary" type="button" data-copy-email>Copy email</button>
+            <button class="button secondary" type="button" data-copy-email data-en="Copy email">Sao chép email</button>
+            <span class="sr-only" role="status" data-copy-status></span>
           </div>
         </div>
       </section>
@@ -296,7 +259,7 @@
 
     <footer class="site-footer">
       <span>&copy; <span data-year></span> Phuc Dong Ngoc</span>
-      <a href="#home">Lên đầu trang</a>
+      <a href="#home" data-en="Back to top">Lên đầu trang</a>
     </footer>
 
     <script src="script.js"></script>
