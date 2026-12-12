@@ -1,6 +1,6 @@
 import React, { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createRoot } from "react-dom/client";
-import { animate, motion, useAnimationFrame, useMotionValue, useReducedMotion } from "motion/react";
+import { animate, motion, useAnimationFrame, useInView, useMotionValue, useReducedMotion } from "motion/react";
 import { applyTurn, isInTurn, solveByLayers } from "./mirror-solver.js";
 
 function UnavailableStudio({ onReady }) {
@@ -178,6 +178,8 @@ function PuzzleCube() {
   const cubeRef = useRef(null);
   const layerRef = useRef(null);
   const lighting = useRef({});
+  const stageVisible = useInView(stageRef, { amount: 0.25 });
+  const idle = useRef({ pointer: null, lastActivity: performance.now(), lastFrame: 0 });
 
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => {
@@ -188,6 +190,36 @@ function PuzzleCube() {
     observer.observe(stageRef.current);
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    function release(event) {
+      if (event.type !== "blur" && event.pointerId !== idle.current.pointer) return;
+      idle.current.pointer = null;
+      idle.current.lastActivity = performance.now();
+    }
+
+    for (const event of ["pointerup", "pointercancel", "blur"]) window.addEventListener(event, release);
+    return () => {
+      for (const event of ["pointerup", "pointercancel", "blur"]) window.removeEventListener(event, release);
+    };
+  }, []);
+
+  useAnimationFrame(() => {
+    const state = idle.current;
+    const now = performance.now();
+    if (busy || state.pointer !== null || !stageVisible || document.hidden) {
+      state.lastActivity = now;
+      state.lastFrame = now;
+      return;
+    }
+
+    if (now - state.lastActivity < 2100) return;
+    const elapsed = now - state.lastFrame;
+    if (elapsed < 33) return;
+
+    state.lastFrame = now;
+    rotateY.set(rotateY.get() + Math.min(elapsed, 50) * 0.018);
+  });
 
   useAnimationFrame(() => {
     const cube = cubeRef.current;
@@ -257,6 +289,7 @@ function PuzzleCube() {
   }
 
   function rotate(x, y) {
+    idle.current.lastActivity = performance.now();
     for (const [axis, target] of [[rotateX, x], [rotateY, y]]) {
       if (reduceMotion) axis.set(target);
       else animate(axis, target, { type: "spring", stiffness: 170, damping: 21 });
@@ -327,6 +360,10 @@ function PuzzleCube() {
         aria-label={english ? "Silver Mirror Cube 3x3 model. Use arrow keys to rotate." : "Mô hình Silver Mirror Cube 3x3. Dùng phím mũi tên để xoay."}
         tabIndex={0}
         onKeyDown={handleRotationKeys}
+        onPointerDown={(event) => {
+          idle.current.pointer = event.pointerId;
+          idle.current.lastActivity = performance.now();
+        }}
         onPanStart={() => {
           rotateX.stop();
           rotateY.stop();
