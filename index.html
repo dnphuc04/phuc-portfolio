@@ -45,7 +45,10 @@
       <section class="hero section-wrap" id="home" aria-labelledby="hero-title">
         <div class="hero-copy">
           <p class="hero-role"><span aria-hidden="true"></span> <span data-en="Software development &amp; IT support">Phát triển phần mềm &amp; hỗ trợ IT</span></p>
-          <h1 id="hero-title">Phuc<br /> Dong<span aria-hidden="true">.</span></h1>
+          <h1 id="hero-title">
+            <span class="name-line"><span>Phuc</span></span>
+            <span class="name-line"><span>Dong</span></span>
+          </h1>
           <p class="hero-lead" data-en="I study Information Technology at HUMG. I build Spring Boot APIs and AI applications, and help users troubleshoot computer issues.">
             Sinh viên Công nghệ thông tin tại HUMG. Mình xây dựng API với Spring Boot, phát triển ứng dụng AI và hỗ trợ người dùng xử lý sự cố máy tính.
           </p>
@@ -56,24 +59,31 @@
         </div>
 
         <figure class="collection">
-          <img
-            src="assets/puzzle-collection.webp"
-            alt="Bộ sưu tập Rubik đủ hình dạng, với các khối tam giác và khối cầu phía trước, manga và mô hình nhân vật phía sau." data-en-alt="A collection of twisty puzzles with pyramids and a sphere in front, and manga and character figures behind."
-            width="1600"
-            height="1197"
-            fetchpriority="high"
-          />
+          <div class="collection-photo">
+            <img
+              src="assets/puzzle-collection.webp"
+              srcset="assets/puzzle-collection-800.webp 800w, assets/puzzle-collection-1200.webp 1200w, assets/puzzle-collection.webp 1600w"
+              sizes="(max-width: 640px) calc(100vw - 56px), (max-width: 1280px) 44vw, 565px"
+              alt="Bộ sưu tập Rubik đủ hình dạng, với các khối tam giác và khối cầu phía trước, manga và mô hình nhân vật phía sau." data-en-alt="A collection of twisty puzzles with pyramids and a sphere in front, and manga and character figures behind."
+              width="1600"
+              height="1197"
+              fetchpriority="high"
+            />
+          </div>
           <figcaption>
-            <span class="collection-title" data-en="My collection">Góc sưu tầm của mình</span>
-            <span data-en="Twisty puzzles, manga and collectibles">Rubik biến thể, manga và đồ lưu niệm</span>
+            <div class="collection-caption">
+              <span class="collection-title" data-en="My collection">Góc sưu tầm của mình</span>
+              <span data-en="Twisty puzzles, manga and collectibles">Rubik biến thể, manga và đồ lưu niệm</span>
+            </div>
           </figcaption>
+          <div data-puzzle-root></div>
         </figure>
       </section>
 
       <dl class="profile-strip section-wrap" aria-label="Thông tin nhanh" data-en-aria-label="At a glance">
         <div><dt data-en="Location">Địa điểm</dt><dd data-en="Hanoi, Vietnam">Hà Nội, Việt Nam</dd></div>
-        <div><dt>TOEIC Listening &amp; Reading · 05/2026</dt><dd>770<span>/990</span></dd></div>
-        <div><dt data-en="GPA at HUMG">CPA tại HUMG</dt><dd>3.22<span>/4.0</span></dd></div>
+        <div><dt>TOEIC Listening &amp; Reading · 05/2026</dt><dd><span class="sr-only">770/990</span><span class="metric-value" aria-hidden="true" data-count>770</span><span aria-hidden="true">/990</span></dd></div>
+        <div><dt data-en="GPA at HUMG">GPA tại HUMG</dt><dd><span class="sr-only">3.22/4.0</span><span class="metric-value" aria-hidden="true" data-count>3.22</span><span aria-hidden="true">/4.0</span></dd></div>
       </dl>
 
       <section class="project-lab section-wrap" id="projects">
@@ -90,19 +100,19 @@
         <div class="projects-grid">
           <article class="project-card" data-category="api">
             <div class="project-flow flow-api" aria-hidden="true">
-              <span data-en="Excel transcript">Bảng điểm Excel</span><b>›</b><span>Spring Boot</span><b>›</b><span data-en="Target GPA">CPA mục tiêu</span>
+              <span data-en="Excel transcript">Bảng điểm Excel</span><b>›</b><span>Spring Boot</span><b>›</b><span data-en="Target GPA">GPA mục tiêu</span>
             </div>
             <div class="project-content">
               <p class="project-type" data-en="Backend/API · Capstone project">Backend/API · Đồ án tốt nghiệp</p>
               <h3>HUMG Study Guide</h3>
               <p data-en="Built a web app that helps HUMG students track grades, calculate their cumulative GPA, and estimate the average they need to reach their target.">
-                Xây dựng ứng dụng web giúp sinh viên HUMG theo dõi kết quả học tập, tính CPA và ước tính điểm trung bình cần đạt để chạm CPA mục tiêu.
+                Xây dựng ứng dụng web giúp sinh viên HUMG theo dõi kết quả học tập, tính GPA và ước tính điểm trung bình cần đạt để chạm GPA mục tiêu.
               </p>
               <p data-en="Students can preview Excel transcripts, choose which courses to import, and track retakes and grade improvements. They can also create personal timetables and check for conflicts across A/B teaching periods.">
                 Sinh viên có thể xem trước bảng điểm Excel, chọn các môn cần lưu và theo dõi lịch sử học lại, học cải thiện. Ứng dụng cũng cho phép lập thời khóa biểu cá nhân và kiểm tra trùng lịch theo giai đoạn A/B.
               </p>
               <p class="project-impact" data-en="Helped 10+ students identify grade-improvement opportunities, set GPA goals, and plan schedules around internships or part-time work.">
-                Đã giúp hơn 10 sinh viên xác định các môn có thể cải thiện điểm, đặt mục tiêu CPA và sắp xếp lịch học phù hợp với lịch thực tập hoặc làm thêm.
+                Đã giúp hơn 10 sinh viên xác định các môn có thể cải thiện điểm, đặt mục tiêu GPA và sắp xếp lịch học phù hợp với lịch thực tập hoặc làm thêm.
               </p>
               <div class="tags">
                 <span>Java</span>
@@ -217,7 +227,7 @@
           <article>
             <span>2022 - 2027</span>
             <h3 data-en="Hanoi University of Mining and Geology">Trường Đại học Mỏ – Địa chất Hà Nội</h3>
-            <p data-en="Engineer Degree in Information Technology - CPA 3.22/4.0.">Kỹ sư Công nghệ thông tin, CPA 3.22/4.0.</p>
+            <p data-en="Engineer Degree in Information Technology - GPA 3.22/4.0.">Kỹ sư Công nghệ thông tin, GPA 3.22/4.0.</p>
           </article>
           <article>
             <span data-en="Jun 2026">06/2026</span>
@@ -262,6 +272,8 @@
       <a href="#home" data-en="Back to top">Lên đầu trang</a>
     </footer>
 
-    <script src="script.js"></script>
+    <script type="module" src="/script.js"></script>
+    <script type="module" src="/puzzle.jsx"></script>
+    <script type="module" src="/page-motion.js"></script>
   </body>
 </html>

@@ -33,9 +33,28 @@ themeToggle.addEventListener("click", () => {
 });
 
 const filterButtons = document.querySelectorAll("[data-filter]");
-const projectCards = document.querySelectorAll("[data-category]");
+const projectCards = [...document.querySelectorAll("[data-category]")];
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let projectAnimations = [];
+
+function stopProjectAnimations() {
+  projectAnimations.forEach((animation) => animation.cancel());
+  projectAnimations = [];
+}
+
+reducedMotion.addEventListener("change", stopProjectAnimations);
 
 function filterProjects(filter) {
+  const activeFilter = document.querySelector('[data-filter][aria-pressed="true"]');
+  if (activeFilter?.dataset.filter === filter) return;
+
+  const previousPositions = new Map();
+  if (!reducedMotion.matches) {
+    projectCards.filter((card) => !card.hidden).forEach((card) => {
+      previousPositions.set(card, card.getBoundingClientRect().top);
+    });
+  }
+  stopProjectAnimations();
   filterButtons.forEach((button) => {
     const active = button.dataset.filter === filter;
     button.classList.toggle("is-active", active);
@@ -45,6 +64,25 @@ function filterProjects(filter) {
   projectCards.forEach((card) => {
     card.hidden = filter !== "all" && card.dataset.category !== filter;
   });
+
+  if (!reducedMotion.matches) {
+    projectCards.filter((card) => !card.hidden).forEach((card, index) => {
+      const previousTop = previousPositions.get(card);
+      const offset = previousTop === undefined ? 12 : previousTop - card.getBoundingClientRect().top;
+      if (!offset && previousTop !== undefined) return;
+
+      const animation = card.animate([
+        { transform: `translateY(${offset}px)`, opacity: previousTop === undefined ? 0 : 1 },
+        { transform: "translateY(0)", opacity: 1 },
+      ], {
+        duration: 420,
+        delay: previousTop === undefined ? index * 45 : 0,
+        easing: "cubic-bezier(.2, .75, .25, 1)",
+        fill: "backwards",
+      });
+      projectAnimations.push(animation);
+    });
+  }
 
   updateActiveNav();
 }
@@ -141,6 +179,7 @@ function applyLanguage(language) {
     else element.textContent = value;
   });
   languageLabel.textContent = language.toUpperCase();
+  document.dispatchEvent(new Event("portfolio:language"));
   clearTimeout(copyFeedback);
   copyStatus.textContent = "";
   updateActiveNav();
