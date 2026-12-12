@@ -15,7 +15,7 @@ Trang portfolio này được tạo để giới thiệu hồ sơ, kỹ năng k�
 
 ## Công nghệ
 
-Vite đóng gói website. Mirror Cube bạc dùng React để dựng các mảnh 3D lệch kích thước trong trạng thái xáo trộn và Motion để xử lý thao tác kéo, quán tính và nút xoay. Nút Giải khối hỗ trợ Beginner Method theo từng tầng và CFOP với Cross, F2L, OLL và PLL; giao diện hiển thị giai đoạn và tiến độ. CSS hiển thị khối Rubik khi mở trang và làm bản dự phòng khi WebGL không khả dụng. Three.js tải ở lần tương tác đầu tiên để dựng vật liệu bạc, phản chiếu và bóng đổ; dừng dựng hình khi khối nằm ngoài màn hình. CSS cũng điều khiển hiệu ứng mở đầu và parallax. Motion cũng chạy hiệu ứng cuộn và đếm số liệu; bộ lọc dùng Web Animations API.
+Vite đóng gói website. Mirror Cube bạc dùng React để dựng các mảnh 3D lệch kích thước trong trạng thái xáo trộn và Motion để xử lý thao tác kéo, quán tính và nút xoay. Nút Giải khối hỗ trợ Beginner Method theo từng tầng và CFOP với Cross, F2L, OLL và PLL; giao diện hiển thị giai đoạn và tiến độ. Three.js tải khi khối Rubik gần xuất hiện trên màn hình rồi dựng vật liệu bạc, phản chiếu và bóng đổ. WebGL dừng dựng hình khi khối nằm ngoài màn hình. Khối CSS chỉ hiển thị khi WebGL không khả dụng. CSS cũng điều khiển hiệu ứng mở đầu và parallax. Motion cũng chạy hiệu ứng cuộn và đếm số liệu; bộ lọc dùng Web Animations API.
 
 ## Cấu trúc thư mục
 

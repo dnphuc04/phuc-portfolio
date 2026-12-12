@@ -216,8 +216,15 @@ export default function MirrorScene({ pieces, activeTurn, rotateX, rotateY, laye
   const studioRef = useRef(null);
 
   useEffect(() => {
-    const studio = createStudio(containerRef.current, onReady);
+    let studio;
+    try {
+      studio = createStudio(containerRef.current, onReady);
+    } catch {
+      onReady(false);
+      return;
+    }
     studioRef.current = studio;
+    if (!studio) onReady(false);
     return () => {
       studio?.dispose();
       studioRef.current = null;

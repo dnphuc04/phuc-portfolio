@@ -1,9 +1,14 @@
-import React, { lazy, Suspense, useRef, useState, useSyncExternalStore } from "react";
+import React, { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createRoot } from "react-dom/client";
 import { animate, motion, useAnimationFrame, useMotionValue, useReducedMotion } from "motion/react";
 import { applyTurn, isInTurn, solveByLayers } from "./mirror-solver.js";
 
-const MirrorScene = lazy(() => import("./mirror-scene.jsx"));
+function UnavailableStudio({ onReady }) {
+  useEffect(() => { onReady(false); }, [onReady]);
+  return null;
+}
+
+const MirrorScene = lazy(() => import("./mirror-scene.jsx").catch(() => ({ default: UnavailableStudio })));
 
 const middleLayer = 24;
 const layers = [
@@ -154,12 +159,13 @@ function PuzzleCube() {
   const [planning, setPlanning] = useState(false);
   const [failed, setFailed] = useState(false);
   const [studioRequested, setStudioRequested] = useState(false);
-  const [webglReady, setWebglReady] = useState(false);
+  const [webglReady, setWebglReady] = useState(null);
+  const loadingStudio = webglReady === null;
   const { pieces, solved, playback } = puzzle;
   const activeTurn = playback?.turns[playback.step];
   const isTurning = (piece) => activeTurn && isInTurn(piece, activeTurn);
   const solving = playback?.action === "solve";
-  const busy = planning || Boolean(playback);
+  const busy = loadingStudio || planning || Boolean(playback);
   const status = failed
     ? (english ? "Unable to calculate a solution" : "Chưa tính được lời giải")
     : planning
@@ -168,13 +174,24 @@ function PuzzleCube() {
     ? (solving ? (english ? "Solving" : "Đang giải") : (english ? "Scrambling" : "Đang xáo"))
     : (solved ? (english ? "Solved" : "Đã giải") : (english ? "Scrambled" : "Đã xáo"));
 
+  const stageRef = useRef(null);
   const cubeRef = useRef(null);
   const layerRef = useRef(null);
   const lighting = useRef({});
 
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      setStudioRequested(true);
+    }, { rootMargin: "80px" });
+    observer.observe(stageRef.current);
+    return () => observer.disconnect();
+  }, []);
+
   useAnimationFrame(() => {
     const cube = cubeRef.current;
-    if (!cube || webglReady) return;
+    if (!cube || webglReady !== false) return;
 
     const cache = lighting.current;
     const turnChanged = cache.pieces !== pieces || cache.activeTurn !== activeTurn;
@@ -199,7 +216,6 @@ function PuzzleCube() {
   async function play(action) {
     if (busy || (action === "solve" && solved)) return;
     setFailed(false);
-    setStudioRequested(true);
 
     try {
       let turns;
@@ -248,12 +264,13 @@ function PuzzleCube() {
   }
 
   function moveCube(_, { delta }) {
+    if (loadingStudio) return;
     rotateX.set(rotateX.get() - delta.y * 0.72);
     rotateY.set(rotateY.get() + delta.x * 0.72);
   }
 
   function settleCube(_, { velocity }) {
-    if (reduceMotion) return;
+    if (loadingStudio || reduceMotion) return;
     const momentum = (speed) => Math.max(-65, Math.min(65, speed * 0.055));
     rotate(rotateX.get() - momentum(velocity.y), rotateY.get() + momentum(velocity.x));
   }
@@ -265,9 +282,8 @@ function PuzzleCube() {
       ArrowLeft: [0, -15],
       ArrowRight: [0, 15],
     }[event.key];
-    if (!offset) return;
+    if (!offset || loadingStudio) return;
     event.preventDefault();
-    setStudioRequested(true);
     rotate(rotateX.get() + offset[0], rotateY.get() + offset[1]);
   }
 
@@ -304,13 +320,14 @@ function PuzzleCube() {
       </div>
       <motion.div
         className="puzzle-stage"
-        data-renderer={webglReady ? "webgl" : "css"}
+        ref={stageRef}
+        data-renderer={loadingStudio ? "loading" : webglReady ? "webgl" : "css"}
+        aria-busy={loadingStudio}
         role="group"
         aria-label={english ? "Silver Mirror Cube 3x3 model. Use arrow keys to rotate." : "Mô hình Silver Mirror Cube 3x3. Dùng phím mũi tên để xoay."}
         tabIndex={0}
         onKeyDown={handleRotationKeys}
         onPanStart={() => {
-          setStudioRequested(true);
           rotateX.stop();
           rotateY.stop();
         }}
@@ -328,6 +345,11 @@ function PuzzleCube() {
               onReady={setWebglReady}
             />
           </Suspense>
+        )}
+        {loadingStudio && (
+          <span className="puzzle-loading" role="status">
+            {english ? "Loading 3D model" : "Đang tải mô hình 3D"}
+          </span>
         )}
         <div className="puzzle-shadow" />
         <motion.div className="puzzle-cube" aria-hidden="true" ref={cubeRef} style={{ rotateX, rotateY }}>
